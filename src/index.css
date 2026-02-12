@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SignalMesh Design System
+   Dark, mysterious, elite intelligence agency aesthetic
+   Ministry of Magic meets hedge fund terminal
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* SignalMesh uses dark mode only */
+    --background: 222 47% 5%;
+    --foreground: 40 20% 92%;
+
+    --card: 222 47% 7%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 40 20% 92%;
+
+    /* Gold - Primary brand accent */
+    --primary: 43 74% 49%;
+    --primary-foreground: 222 47% 5%;
+
+    /* Charcoal surfaces */
+    --secondary: 222 30% 12%;
+    --secondary-foreground: 40 20% 85%;
+
+    /* Muted elements */
+    --muted: 222 30% 15%;
+    --muted-foreground: 220 15% 55%;
+
+    /* Emerald - Confidence/Success */
+    --accent: 158 64% 42%;
+    --accent-foreground: 222 47% 5%;
+
+    /* Crimson - High risk/Alert */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 20% 95%;
+
+    /* Borders and inputs */
+    --border: 222 30% 18%;
+    --input: 222 30% 15%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.5rem;
+
+    /* Custom SignalMesh colors */
+    --midnight: 222 47% 5%;
+    --charcoal: 222 30% 10%;
+    --obsidian: 222 35% 8%;
+    
+    /* Signal colors */
+    --gold: 43 74% 49%;
+    --gold-glow: 43 90% 55%;
+    --amber: 38 92% 50%;
+    --amber-glow: 38 100% 60%;
+    --emerald: 158 64% 42%;
+    --emerald-glow: 158 80% 50%;
+    --crimson: 0 72% 51%;
+    --crimson-glow: 0 85% 60%;
+    --azure: 210 100% 56%;
+    --azure-glow: 210 100% 65%;
+    
+    /* Data visualization */
+    --data-price: 210 100% 56%;
+    --data-volume: 158 64% 42%;
+    --data-sentiment: 43 74% 49%;
+    --data-anomaly: 0 72% 51%;
+    
+    /* Coordination graph */
+    --node-normal: 220 15% 45%;
+    --node-suspicious: 43 74% 49%;
+    --node-high-risk: 0 72% 51%;
+    --edge-weak: 220 15% 25%;
+    --edge-strong: 43 74% 49%;
+    
+    /* Glow intensities */
+    --glow-soft: 0 0 20px;
+    --glow-medium: 0 0 30px;
+    --glow-intense: 0 0 40px;
+
+    /* Sidebar - Dark intelligence panel */
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 40 20% 85%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 222 30% 12%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 222 30% 15%;
+    --sidebar-ring: 43 74% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    @apply tracking-wide;
+  }
+
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Glowing effects for active signals */
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(43 74% 49% / 0.3),
+                0 0 40px hsl(43 74% 49% / 0.15),
+                inset 0 0 20px hsl(43 74% 49% / 0.05);
+  }
+  
+  .glow-gold-intense {
+    box-shadow: 0 0 25px hsl(43 74% 49% / 0.4),
+                0 0 50px hsl(43 74% 49% / 0.2),
+                inset 0 0 30px hsl(43 74% 49% / 0.1);
+  }
+  
+  .glow-emerald {
+    box-shadow: 0 0 20px hsl(158 64% 42% / 0.3),
+                0 0 40px hsl(158 64% 42% / 0.15);
+  }
+  
+  .glow-crimson {
+    box-shadow: 0 0 20px hsl(0 72% 51% / 0.3),
+                0 0 40px hsl(0 72% 51% / 0.15);
+  }
+  
+  .glow-azure {
+    box-shadow: 0 0 20px hsl(210 100% 56% / 0.3),
+                0 0 40px hsl(210 100% 56% / 0.15);
+  }
+
+  /* Text glow effects */
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(43 74% 49% / 0.5),
+                 0 0 20px hsl(43 74% 49% / 0.3);
+  }
+  
+  .text-glow-emerald {
+    text-shadow: 0 0 10px hsl(158 64% 42% / 0.5),
+                 0 0 20px hsl(158 64% 42% / 0.3);
+  }
+  
+  .text-glow-crimson {
+    text-shadow: 0 0 10px hsl(0 72% 51% / 0.5),
+                 0 0 20px hsl(0 72% 51% / 0.3);
+  }
+
+  /* Glass morphism panels */
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+    background: linear-gradient(
+      135deg,
+      hsl(222 47% 8% / 0.9) 0%,
+      hsl(222 30% 6% / 0.95) 100%
+    );
+  }
+  
+  .glass-panel-elevated {
+    @apply glass-panel;
+    box-shadow: 0 8px 32px hsl(0 0% 0% / 0.4),
+                0 2px 8px hsl(0 0% 0% / 0.3),
+                inset 0 1px 0 hsl(40 20% 92% / 0.05);
+  }
+
+  /* Coordination map node styles */
+  .coord-node {
+    @apply transition-all duration-300;
+  }
+  
+  .coord-node:hover {
+    filter: brightness(1.3);
+  }
+  
+  .coord-node-suspicious {
+    filter: drop-shadow(0 0 8px hsl(43 74% 49% / 0.6));
+  }
+  
+  .coord-node-high-risk {
+    filter: drop-shadow(0 0 8px hsl(0 72% 51% / 0.6));
+    animation: pulse-risk 2s ease-in-out infinite;
+  }
+
+  /* Risk score badge variants */
+  .risk-low {
+    @apply bg-emerald/20 text-emerald border-emerald/30;
+  }
+  
+  .risk-medium {
+    @apply bg-amber/20 text-amber border-amber/30;
+  }
+  
+  .risk-high {
+    @apply bg-crimson/20 text-crimson border-crimson/30;
+  }
+  
+  .risk-critical {
+    @apply bg-crimson/30 text-crimson border-crimson/50;
+    animation: pulse-risk 2s ease-in-out infinite;
+  }
+
+  /* Timeline marker */
+  .timeline-marker {
+    @apply relative;
+  }
+  
+  .timeline-marker::before {
+    content: '';
+    @apply absolute w-3 h-3 rounded-full bg-primary;
+    left: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 10px hsl(43 74% 49% / 0.5);
+  }
+
+  /* Chart anomaly overlay */
+  .anomaly-region {
+    fill: hsl(0 72% 51% / 0.1);
+    stroke: hsl(0 72% 51% / 0.5);
+    stroke-width: 1;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(222 30% 8%);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(222 30% 20%);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(222 30% 25%);
+  }
+}
+
+@layer utilities {
+  /* Gradient text */
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(43 74% 55%) 0%,
+      hsl(38 92% 50%) 50%,
+      hsl(43 74% 45%) 100%
+    );
+  }
+  
+  .gradient-text-emerald {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(158 64% 50%) 0%,
+      hsl(158 80% 42%) 100%
+    );
+  }
+
+  /* Border gradients */
+  .border-gradient-gold {
+    border-image: linear-gradient(
+      135deg,
+      hsl(43 74% 49%) 0%,
+      hsl(38 92% 50%) 100%
+    ) 1;
+  }
+
+  /* Subtle grid background */
+  .bg-grid {
+    background-image: 
+      linear-gradient(hsl(222 30% 15% / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(222 30% 15% / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .bg-grid-dense {
+    background-image: 
+      linear-gradient(hsl(222 30% 15% / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(222 30% 15% / 0.3) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Animations */
+@keyframes pulse-risk {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(43 74% 49% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(43 74% 49% / 0.5);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}

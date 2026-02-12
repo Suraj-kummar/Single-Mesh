@@ -1,0 +1,19 @@
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Data science and ML
+scikit-learn==1.4.0
+pandas==2.1.4
+numpy==1.26.3
+
+# Graph analytics
+networkx==3.2.1
+
+# Database clients
+psycopg2-binary==2.9.9
+neo4j==5.15.0
+
+# Utilities
+python-dateutil==2.8.2
